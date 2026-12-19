@@ -1,0 +1,12 @@
+{
+  "name": "Hamro Hajiri — हाम्रो हाजिरी",
+  "short_name": "Hamro Hajiri",
+  "description": "सरल, अफलाइन-मैत्री नेपाली हाजिरी र पेस्की ट्र्याकर",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1D4ED8",
+  "theme_color": "#1D4ED8",
+  "lang": "ne"
+}
