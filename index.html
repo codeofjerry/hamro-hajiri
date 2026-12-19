@@ -3,14 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#1D4ED8" />
+  <meta name="theme-color" content="#1e3a8a" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
   <meta name="description" content="Hamro Hajiri — सरल, अफलाइन-मैत्री नेपाली हाजिरी र पेस्की ट्र्याकर (२०८३ पुष १ देखि २०९० चैत्र मसान्त सम्म)" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Hamro Hajiri" />
   <title>Hamro Hajiri — हाम्रो हाजिरी</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@500;600;700&family=Mukta:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #f1f5f9;
@@ -26,7 +29,7 @@
       --primary-hover: #1e40af;
       --primary-light: #eff6ff;
       --primary-border: #bfdbfe;
-      --primary-gradient: linear-gradient(135deg, #2563eb 0%, #1d4ed8 60%, #1e3a8a 100%);
+      --primary-gradient: linear-gradient(135deg, #1e40af 0%, #1d4ed8 38%, #0f172a 100%);
       --success: #16a34a;
       --success-bg: #dcfce7;
       --success-border: #86efac;
@@ -43,8 +46,9 @@
       --radius-lg: 18px;
       --radius-md: 14px;
       --radius-sm: 10px;
-      --font-sans: "Poppins", "Mukta", "Noto Sans Devanagari", "Kohinoor Devanagari", "Nirmala UI", system-ui, sans-serif;
-      --font-ne: "Mukta", "Poppins", "Noto Sans Devanagari", "Nirmala UI", system-ui, sans-serif;
+      --font-sans: "Mukta", "Noto Sans Devanagari", "Kohinoor Devanagari", "Nirmala UI", system-ui, sans-serif;
+      --font-title: "Google Sans", "Mukta", "Noto Sans Devanagari", system-ui, sans-serif;
+      --font-ne: "Mukta", "Noto Sans Devanagari", "Nirmala UI", system-ui, sans-serif;
     }
 
     [data-theme="dark"] {
@@ -61,7 +65,7 @@
       --primary-hover: #60a5fa;
       --primary-light: #172554;
       --primary-border: #1d4ed8;
-      --primary-gradient: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+      --primary-gradient: linear-gradient(135deg, #1e3a8a 0%, #172554 50%, #0b1120 100%);
       --success: #22c55e;
       --success-bg: rgba(34, 197, 94, 0.16);
       --success-border: rgba(34, 197, 94, 0.45);
@@ -1530,6 +1534,130 @@
         min-height: auto !important;
       }
     }
+
+    /* Upgraded Dark-Mixed Blue Gradient + Google Sans Titles + Mukta Numbers + Storage Meter */
+    .brand-title,
+    .stmt-title,
+    .section-title,
+    .modal-title {
+      font-family: var(--font-title) !important;
+      letter-spacing: -0.015em;
+    }
+    .kpi-value,
+    .advance-display-btn,
+    .preview-nepali-val,
+    .date-main,
+    .today-date-text,
+    .select-box,
+    .stmt-table td,
+    .stmt-table th {
+      font-family: var(--font-ne) !important;
+    }
+    .att-header {
+      background: linear-gradient(90deg, #0f172a 0%, #1e3a8a 48%, #1d4ed8 100%) !important;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #1e40af 0%, #1d4ed8 55%, #0f172a 100%) !important;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.25) !important;
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 45%, #020617 100%) !important;
+    }
+    .today-badge,
+    .chip.active {
+      background: linear-gradient(135deg, #1e40af 0%, #0f172a 100%) !important;
+      border-color: #1e3a8a !important;
+    }
+    .pill-today {
+      background: linear-gradient(135deg, #1d4ed8 0%, #0f172a 100%) !important;
+    }
+    .name-preview-chip {
+      margin-top: 6px;
+      padding: 6px 10px;
+      border-radius: 9px;
+      background: var(--primary-light);
+      border: 1px solid var(--primary-border);
+      font-size: 0.84rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .name-preview-chip span:first-child {
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+    .name-preview-chip strong {
+      color: var(--primary);
+      font-family: var(--font-ne);
+      font-size: 0.96rem;
+    }
+    [data-theme="dark"] .name-preview-chip strong {
+      color: #93c5fd;
+    }
+    .storage-box {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .storage-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.83rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text-secondary);
+    }
+    .storage-track {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--border);
+      overflow: hidden;
+    }
+    .storage-fill {
+      height: 100%;
+      width: 1%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #1e40af 0%, #2563eb 100%);
+      transition: width 0.25s ease, background 0.25s ease;
+    }
+    .storage-fill.warn {
+      background: linear-gradient(90deg, #d97706 0%, #f59e0b 100%);
+    }
+    .storage-fill.danger {
+      background: linear-gradient(90deg, #b91c1c 0%, #ef4444 100%);
+    }
+    .storage-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 5px;
+    }
+    .storage-warning {
+      margin-top: 8px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: none;
+    }
+    .storage-warning.warn {
+      display: block;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #b45309;
+    }
+    .storage-warning.danger {
+      display: block;
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger);
+    }
+    [data-theme="dark"] .storage-warning.warn {
+      color: #fcd34d;
+    }
   </style>
 </head>
 <body>
@@ -1662,9 +1790,7 @@
         <div class="att-list" id="attendance-list"></div>
       </div>
 
-      <p class="helper-note" style="text-align:center;">
-        हरेक परिवर्तन अटोमेटिक सेभ हुन्छ। पेस्कीमा English (जस्तै 25000) राख्दा नेपालीमा <strong>रु. २५,०००</strong> देखिन्छ।
-      </p>
+
     </section>
 
     <!-- TAB 2: MONTHLY STATEMENT / PDF -->
@@ -1776,14 +1902,33 @@
           </div>
         </div>
         <div class="form-group">
-          <label class="form-label" for="input-profile-name">पूरा नाम</label>
-          <input type="text" class="text-input" id="input-profile-name" placeholder="जस्तै: राम बहादुर थापा" />
+          <label class="form-label" for="input-profile-name">पूरा नाम (English वा नेपालीमा लेख्नुहोस्)</label>
+          <input type="text" class="text-input" id="input-profile-name" placeholder="जस्तै: Ram Bahadur Thapa" />
+          <div class="name-preview-chip" id="name-ne-preview-wrap">
+            <span>नेपालीमा देखिने:</span>
+            <strong id="name-ne-preview">मेरो नाम</strong>
+          </div>
         </div>
         <div class="form-group">
           <label class="form-label" for="input-profile-role">काम / पद</label>
           <input type="text" class="text-input" id="input-profile-role" placeholder="जस्तै: कामदार / मिस्त्री / कर्मचारी" />
         </div>
         <button class="btn-primary" id="btn-save-profile">प्रोफाइल सेभ गर्नुहोस्</button>
+
+        <div class="storage-box">
+          <div class="storage-head">
+            <span>एप स्टोरेज अवस्था</span>
+            <span id="storage-pct-label">०% प्रयोग भएको</span>
+          </div>
+          <div class="storage-track">
+            <div class="storage-fill" id="storage-fill-bar"></div>
+          </div>
+          <div class="storage-meta">
+            <span id="storage-used-label">० KB प्रयोग</span>
+            <span>जम्मा क्षमता: ५ MB</span>
+          </div>
+          <div class="storage-warning" id="storage-warning-box"></div>
+        </div>
       </div>
 
       <!-- Theme Card -->
@@ -2083,12 +2228,181 @@
       }
 
       let cloudSyncTimer = null;
+
+      // ============================================================
+      // ENGLISH -> NEPALI NAME TRANSLITERATOR (100% OFFLINE)
+      // ============================================================
+      const NEPALI_NAME_DICT = {
+        ram: 'राम', bahadur: 'बहादुर', thapa: 'थापा', jerry: 'जेरी', yonzan: 'योन्जन',
+        sharma: 'शर्मा', shrestha: 'श्रेष्ठ', tamang: 'तामाङ', gurung: 'गुरुङ', magar: 'मगर',
+        rai: 'राई', limbu: 'लिम्बू', lama: 'लामा', sherpa: 'शेर्पा', kumar: 'कुमार',
+        kumari: 'कुमारी', singh: 'सिंह', prasad: 'प्रसाद', devi: 'देवी', maya: 'माया',
+        bikas: 'बिकास', bikash: 'बिकाश', prakash: 'प्रकाश', suman: 'सुमन', dipak: 'दिपक',
+        deepak: 'दिपक', kiran: 'किरण', sita: 'सीता', gita: 'गीता', hari: 'हरि',
+        krishna: 'कृष्ण', shyam: 'श्याम', bikram: 'बिक्रम', anil: 'अनिल', sunil: 'सुनिल',
+        manoj: 'मनोज', suresh: 'सुरेश', ramesh: 'रमेश', ganesh: 'गणेश', santosh: 'सन्तोष',
+        nabin: 'नबिन', roshan: 'रोशन', rajan: 'राजन', ashok: 'अशोक', subash: 'सुबास',
+        dipendra: 'दिपेन्द्र', rajesh: 'राजेश', prem: 'प्रेम', dinesh: 'दिनेश', keshav: 'केशव',
+        bimal: 'बिमल', arjun: 'अर्जुन', laxman: 'लक्ष्मण', govinda: 'गोविन्द', narayan: 'नारायण',
+        kamal: 'कमल', bishnu: 'विष्णु', shiva: 'शिव', gopal: 'गोपाल', mahesh: 'महेश',
+        naresh: 'नरेश', raju: 'राजु', sanjay: 'सञ्जय', bijay: 'विजय', ajay: 'अजय',
+        pawan: 'पवन', nirmal: 'निर्मल', prabin: 'प्रबिन', saroj: 'सरोज', anita: 'अनिता',
+        sunita: 'सुनिता', kabita: 'कविता', sarita: 'सरिता', puja: 'पूजा', pooja: 'पूजा',
+        rekha: 'रेखा', gita: 'गीता', mina: 'मिना', rita: 'रिता', bina: 'बिना',
+        punam: 'पुनम', suman: 'सुमन', kaji: 'काजी', lal: 'लाल', raj: 'राज',
+        jung: 'जंग', man: 'मान', bir: 'वीर', dhan: 'धन', kul: 'कुल',
+        adhikari: 'अधिकारी', paudel: 'पौडेल', poudel: 'पौडेल', koirala: 'कोइराला',
+        dahal: 'दाहाल', oli: 'ओली', bhandari: 'भण्डारी', khadka: 'खड्का', karki: 'कार्की',
+        basnet: 'बस्नेत', maharjan: 'महर्जन', shakya: 'शाक्य', bajracharya: 'बज्राचार्य',
+        newar: 'नेवार', bhattarai: 'भट्टराई', acharya: 'आचार्य', neupane: 'न्यौपाने',
+        pandey: 'पाण्डे', joshi: 'जोशी', pant: 'पन्त', bista: 'विष्ट', thakuri: 'ठकुरी',
+        chaudhary: 'चौधरी', yadav: 'यादव', sah: 'साह', thakur: 'ठाकुर', mandal: 'मण्डल'
+      };
+
+      const CONS_MAP = [
+        ['ksh', 'क्ष'], ['chh', 'छ'], ['gy', 'ज्ञ'],
+        ['kh', 'ख'], ['gh', 'घ'], ['ng', 'ङ'], ['ch', 'च'], ['jh', 'झ'],
+        ['th', 'थ'], ['dh', 'ध'], ['ph', 'फ'], ['bh', 'भ'], ['sh', 'श'],
+        ['k', 'क'], ['g', 'ग'], ['c', 'क'], ['j', 'ज'], ['z', 'ज'],
+        ['t', 'त'], ['d', 'द'], ['n', 'न'], ['p', 'प'], ['f', 'फ'],
+        ['b', 'ब'], ['m', 'म'], ['y', 'य'], ['r', 'र'], ['l', 'ल'],
+        ['v', 'व'], ['w', 'व'], ['s', 'स'], ['h', 'ह']
+      ];
+
+      const VOWEL_INIT = [
+        ['aa', 'आ'], ['ee', 'ई'], ['oo', 'ऊ'], ['ai', 'ऐ'], ['au', 'औ'],
+        ['a', 'अ'], ['i', 'इ'], ['u', 'उ'], ['e', 'ए'], ['o', 'ओ']
+      ];
+
+      const VOWEL_MATRA = [
+        ['aa', 'ा'], ['ee', 'ी'], ['oo', 'ू'], ['ai', 'ै'], ['au', 'ौ'],
+        ['a', ''], ['i', 'ि'], ['u', 'ु'], ['e', 'े'], ['o', 'ो']
+      ];
+
+      function transliterateWord(word) {
+        if (!word) return '';
+        if (/[ऀ-ॿ]/.test(word)) return word;
+        const lower = word.toLowerCase();
+        if (NEPALI_NAME_DICT[lower]) return NEPALI_NAME_DICT[lower];
+
+        let out = '';
+        let i = 0;
+        let prevWasCons = false;
+
+        while (i < lower.length) {
+          let matched = false;
+          // Try consonants first
+          for (const [en, ne] of CONS_MAP) {
+            if (lower.startsWith(en, i)) {
+              // Double consonant handling (e.g. "tt")
+              out += ne;
+              i += en.length;
+              prevWasCons = true;
+              matched = true;
+              break;
+            }
+          }
+          if (matched) continue;
+
+          // Try vowels
+          const vList = prevWasCons ? VOWEL_MATRA : VOWEL_INIT;
+          for (const [en, ne] of vList) {
+            if (lower.startsWith(en, i)) {
+              out += ne;
+              i += en.length;
+              prevWasCons = false;
+              matched = true;
+              break;
+            }
+          }
+          if (matched) continue;
+
+          out += lower[i];
+          i += 1;
+          prevWasCons = false;
+        }
+        return out;
+      }
+
+      function transliterateToNepali(text) {
+        const trimmed = String(text || '').trim();
+        if (!trimmed) return '';
+        return trimmed.split(/(\s+)/).map(tok => (/^\s+$/.test(tok) ? tok : transliterateWord(tok))).join('');
+      }
+
+      // ============================================================
+      // STORAGE USAGE METER & WARNINGS (5 MB localStorage budget)
+      // ============================================================
+      const STORAGE_LIMIT_BYTES = 5 * 1024 * 1024;
+      let storageWarned = false;
+
+      function getLocalStorageBytes() {
+        let total = 0;
+        try {
+          for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i);
+            const v = localStorage.getItem(k) || '';
+            total += (k.length + v.length) * 2;
+          }
+        } catch (err) {
+          return 0;
+        }
+        return total;
+      }
+
+      function formatBytesNe(bytes) {
+        if (bytes < 1024) return `${toNepaliDigits(bytes)} B`;
+        if (bytes < 1024 * 1024) return `${toNepaliDigits((bytes / 1024).toFixed(1))} KB`;
+        return `${toNepaliDigits((bytes / (1024 * 1024)).toFixed(2))} MB`;
+      }
+
+      function updateStorageUI(allowToast) {
+        const fill = $('storage-fill-bar');
+        const pctLabel = $('storage-pct-label');
+        const usedLabel = $('storage-used-label');
+        const warnBox = $('storage-warning-box');
+        if (!fill || !pctLabel || !usedLabel || !warnBox) return;
+
+        const bytes = getLocalStorageBytes();
+        const rawPct = Math.min(100, (bytes / STORAGE_LIMIT_BYTES) * 100);
+        const displayPct = rawPct < 1 && bytes > 0 ? '<१' : toNepaliDigits(Math.round(rawPct));
+
+        fill.style.width = `${Math.max(bytes > 0 ? 2 : 0, rawPct)}%`;
+        fill.classList.remove('warn', 'danger');
+        warnBox.classList.remove('warn', 'danger');
+        warnBox.textContent = '';
+
+        pctLabel.textContent = `${displayPct}% प्रयोग भएको`;
+        usedLabel.textContent = `${formatBytesNe(bytes)} प्रयोग`;
+
+        if (rawPct >= 85) {
+          fill.classList.add('danger');
+          warnBox.classList.add('danger');
+          warnBox.textContent = 'चेतावनी: स्टोरेज लगभग भरिइसकेको छ! कृपया तुरुन्त JSON ब्याकअप डाउनलोड गरी प्रोफाइल फोटो सानो राख्नुहोस् वा पुरानो डाटा सफा गर्नुहोस्।';
+          if (allowToast && !storageWarned) {
+            storageWarned = true;
+            showToast('चेतावनी: एप स्टोरेज भरिने अवस्था!');
+          }
+        } else if (rawPct >= 65) {
+          fill.classList.add('warn');
+          warnBox.classList.add('warn');
+          warnBox.textContent = 'सूचना: स्टोरेज भरिँदै छ। सुरक्षित रहन JSON ब्याकअप डाउनलोड गरेर राख्नुहोस्।';
+          if (allowToast && !storageWarned) {
+            storageWarned = true;
+            showToast('सूचना: एप स्टोरेज भरिँदै छ');
+          }
+        } else {
+          storageWarned = false;
+        }
+      }
+
       function saveState(skipCloud) {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         } catch (err) {
-          showToast('सेभ गर्न समस्या भयो (स्टोरेज भरिएको हुन सक्छ)');
+          showToast('सेभ गर्न समस्या भयो — स्टोरेज भरिएको छ!');
         }
+        updateStorageUI(true);
         if (!skipCloud && state.user && navigator.onLine) {
           clearTimeout(cloudSyncTimer);
           cloudSyncTimer = setTimeout(() => {
@@ -2395,6 +2709,8 @@
       function renderSettings() {
         $('input-profile-name').value = state.profile.name || '';
         $('input-profile-role').value = state.profile.role || '';
+        $('name-ne-preview').textContent = transliterateToNepali(state.profile.name || 'मेरो नाम') || 'मेरो नाम';
+        updateStorageUI(false);
 
         const signedIn = Boolean(state.user);
         $('auth-signed-out-area').style.display = signedIn ? 'none' : 'block';
@@ -2652,14 +2968,24 @@
         if (cb) cb();
       });
 
-      // Profile save
+      // Live English -> Nepali name preview
+      $('input-profile-name').addEventListener('input', e => {
+        const val = e.target.value.trim();
+        $('name-ne-preview').textContent = val ? transliterateToNepali(val) : 'मेरो नाम';
+      });
+
+      // Profile save (converts English name to Nepali automatically)
       $('btn-save-profile').addEventListener('click', () => {
-        state.profile.name = $('input-profile-name').value.trim() || 'मेरो नाम';
+        const rawName = $('input-profile-name').value.trim();
+        const neName = rawName ? transliterateToNepali(rawName) : 'मेरो नाम';
+        state.profile.name = neName;
         state.profile.role = $('input-profile-role').value.trim() || 'कामदार / कर्मचारी';
+        $('input-profile-name').value = neName;
+        $('name-ne-preview').textContent = neName;
         saveState();
         renderAvatars();
         renderStatement();
-        showToast('प्रोफाइल सेभ भयो');
+        showToast('प्रोफाइल नेपालीमा सेभ भयो ✓');
       });
 
       // Profile photo upload (resized to keep localStorage lightweight)
@@ -2927,10 +3253,18 @@
         });
       }
 
+      // Register offline Service Worker (sw.js) safely when hosted on HTTPS/localhost
+      if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
+
       // Initialize app
       populateYearSelect();
       populateMonthSelect();
       renderAll();
+      updateStorageUI(true);
     })();
   </script>
 </body>
