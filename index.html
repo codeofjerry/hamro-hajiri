@@ -2471,7 +2471,10 @@
           stmtAvatar.innerHTML = defaultAvatarSvg('#1d4ed8');
         }
 
-        const displayName = (state.user && state.user.displayName) || state.profile.name || 'मेरो नाम';
+        const rawDisplay = (state.profile.name && state.profile.name !== 'मेरो नाम')
+          ? state.profile.name
+          : ((state.user && state.user.displayName) || state.profile.name || 'मेरो नाम');
+        const displayName = transliterateToNepali(rawDisplay) || 'मेरो नाम';
         $('header-user-label').textContent = state.user
           ? `${displayName} • क्लाउड जोडिएको`
           : `${displayName} • अफलाइन सुरक्षित`;
@@ -2638,7 +2641,10 @@
       function renderStatement() {
         const stats = computeMonthStats(activeYear, activeMonth);
         const mLabel = `${BS_MONTHS_NE[activeMonth - 1]} ${toNepaliDigits(activeYear)}`;
-        const pName = (state.user && state.user.displayName) || state.profile.name || 'मेरो नाम';
+        const rawPName = (state.profile.name && state.profile.name !== 'मेरो नाम')
+          ? state.profile.name
+          : ((state.user && state.user.displayName) || state.profile.name || 'मेरो नाम');
+        const pName = transliterateToNepali(rawPName) || 'मेरो नाम';
         const pRole = state.profile.role || 'कामदार / कर्मचारी';
 
         $('stmt-month-heading').textContent = mLabel;
@@ -3208,6 +3214,9 @@
             displayName: u.displayName,
             photoURL: u.photoURL
           };
+          if (u.displayName && (!state.profile.name || state.profile.name === 'मेरो नाम')) {
+            state.profile.name = transliterateToNepali(u.displayName);
+          }
           saveState(true);
           renderAll();
           showToast('गुगलबाट सफलतापूर्वक साइन इन भयो!');
@@ -3245,6 +3254,9 @@
                 displayName: u.displayName,
                 photoURL: u.photoURL
               };
+              if (u.displayName && (!state.profile.name || state.profile.name === 'मेरो नाम')) {
+                state.profile.name = transliterateToNepali(u.displayName);
+              }
               saveState(true);
               renderAll();
               pullFromCloud(true);
